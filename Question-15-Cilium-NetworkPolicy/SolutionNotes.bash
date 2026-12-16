@@ -1,4 +1,4 @@
-# Solution 14
+# Solution 15
 kubectl -n payments get pods --show-labels
 cat <<'YAML' | kubectl apply -f -
 apiVersion: cilium.io/v2

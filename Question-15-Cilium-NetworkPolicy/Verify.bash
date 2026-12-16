@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/../scripts/lib.sh"
-info "Verifying Q14"
+info "Verifying Q15"
 C="kubectl -n payments get cnp"
 SEL='{{range $k,$v := .spec.endpointSelector.matchLabels}}{{$k}}={{$v}} {{end}}'
 check "CNP allow-checkout-mtls exists" $C allow-checkout-mtls

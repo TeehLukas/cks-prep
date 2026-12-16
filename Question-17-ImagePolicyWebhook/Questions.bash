@@ -1,4 +1,4 @@
-# Question 15 - ImagePolicyWebhook
+# Question 17 - ImagePolicyWebhook
 #
 # An image policy backend (scanner) should decide which images may run.
 # All needed files are in /etc/kubernetes/bouncer/ :
@@ -16,5 +16,5 @@
 # 4. Test: the backend does not run, so creating a Pod must be denied:
 #        kubectl run test --image=nginx
 #
-# !!! Afterwards run ./scripts/cleanup-question.sh 15 - otherwise NO new Pods
+# !!! Afterwards run ./scripts/cleanup-question.sh 17 - otherwise NO new Pods
 #     can be created in the cluster (later labs would fail).
