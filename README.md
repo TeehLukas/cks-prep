@@ -1,6 +1,6 @@
 # CKS Practice Labs (Killercoda Edition)
 
-16 hands-on CKS practice tasks. Every question lives in its own folder:
+17 hands-on CKS practice tasks. Every question lives in its own folder:
 
 | File | Purpose |
 |------|---------|
@@ -8,7 +8,7 @@
 | `Questions.bash` | the task text |
 | `SolutionNotes.bash` | step-by-step solution (readable notes, can also be executed) |
 | `Verify.bash` | checks your solution and prints ✔ / ✘ per requirement |
-| `Cleanup.bash` | (only labs 01, 06, 15, 16) restores the control plane |
+| `Cleanup.bash` | (only labs 01, 06, 16, 17) restores the control plane |
 
 ## How to use
 
@@ -16,8 +16,8 @@
    https://killercoda.com/playgrounds/scenario/kubernetes
 2. Clone the repo on `controlplane` (you are root there):
    ```bash
-   git clone https://github.com/<your-user>/CKS-PREP-2025.git
-   cd CKS-PREP-2025
+   git clone https://github.com/TeehLukas/cks-prep.git
+   cd cks-prep
    ```
 3. Start a question (runs the setup and prints the task):
    ```bash
@@ -29,7 +29,7 @@
    ```
 5. Stuck? `cat Question-01-*/SolutionNotes.bash`
 6. Labs that change the API server: revert with `./scripts/cleanup-question.sh <nr>`.
-   **Always run it after Question 15** (ImagePolicyWebhook blocks all new Pods).
+   **Always run it after Question 17** (ImagePolicyWebhook blocks all new Pods - that is why it is the last lab).
 
 Each lab is independent - you can do them in any order. A setup can be re-run
 to reset the lab.
@@ -51,16 +51,17 @@ to reset the lab.
 | 11 | `bom`: find the alpine image with libcrypto3 3.1.4-r5, create SPDX, remove container | cluster + bom |
 | 12 | Pod Security Standard `restricted`: fix the Deployment | cluster |
 | 13 | Secure Docker: remove user from `docker` group, socket `root:root`, no TCP | node01 (Docker) |
-| 14 | CiliumNetworkPolicy with mutual authentication + host access without auth | cluster (CRD only) |
-| 15 | ImagePolicyWebhook: admission plugin, AdmissionConfiguration, implicit deny | controlplane |
+| 14 | Istio: enable sidecar injection (`istio-injection=enabled`) + PeerAuthentication mTLS `STRICT` (asked instead of Cilium in some exams) | cluster (Istio) |
+| 15 | CiliumNetworkPolicy with mutual authentication + host access without auth | cluster (CRD only) |
 | 16 | API server: no anonymous auth, `Node,RBAC`, `NodeRestriction`, delete `system:anonymous` binding | controlplane |
+| 17 | ImagePolicyWebhook: admission plugin, AdmissionConfiguration, implicit deny | controlplane |
 
 ## Notes
 
 - The setup scripts install what the exam environment would already have
-  (Falco and Docker on node01, `bom`, ingress-nginx, the Cilium CRD). This
+  (Falco and Docker on node01, `bom`, ingress-nginx, Istio, the Cilium CRD). This
   needs internet access and can take 1-3 minutes.
-- Killercoda does not use Cilium as CNI - in lab 14 only the CRD is installed,
+- Killercoda does not use Cilium as CNI - in lab 15 only the CRD is installed,
   so policies are validated by the API server but not enforced.
 - Backups of modified control-plane files are stored in `/root/.cks-prep-backup`
   (never keep backups inside `/etc/kubernetes/manifests/`!).

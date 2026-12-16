@@ -1,4 +1,4 @@
-# Question 14 - CiliumNetworkPolicy with mutual authentication
+# Question 15 - CiliumNetworkPolicy with mutual authentication
 #
 # Namespace "payments" runs the Deployment "payments-api" (Pod label app=payments-api).
 #

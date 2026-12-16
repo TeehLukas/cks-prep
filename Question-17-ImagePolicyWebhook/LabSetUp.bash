@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 source "$(dirname "$0")/../scripts/lib.sh"
-backup_once "$APISERVER_MANIFEST" q15-kube-apiserver.yaml
+backup_once "$APISERVER_MANIFEST" q17-kube-apiserver.yaml
 B=/etc/kubernetes/bouncer
 mkdir -p $B && cd $B
 # certificates for the (external) image policy backend
@@ -43,4 +43,4 @@ users:
     client-certificate: /etc/kubernetes/bouncer/apiserver-client.crt
     client-key: /etc/kubernetes/bouncer/apiserver-client.key
 YAML
-echo "✅ Lab 15 ready"
+echo "✅ Lab 17 ready"

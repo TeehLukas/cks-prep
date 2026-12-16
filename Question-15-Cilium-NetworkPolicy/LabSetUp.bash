@@ -11,4 +11,4 @@ kubectl -n payments delete cnp --all >/dev/null 2>&1 || true
 kubectl -n payments create deployment payments-api --image=nginx:1.27 --dry-run=client -o yaml | kubectl apply -f -
 kubectl -n payments create deployment payments-db --image=nginx:1.27 --dry-run=client -o yaml | kubectl apply -f -
 kubectl -n checkout create deployment checkout --image=nginx:1.27 --dry-run=client -o yaml | kubectl apply -f -
-echo "✅ Lab 14 ready"
+echo "✅ Lab 15 ready"
